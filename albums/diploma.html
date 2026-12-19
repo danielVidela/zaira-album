@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO DABRE / Daniel Videla -->
+  <title>Diploma — Entrega a Zaira | Álbum Fotográfico DABRE Digital</title>
+  <meta name="description" content="Álbum de la entrega de diplomas y reconocimientos de Zaira. Fotografía profesional y desarrollo web por DABRE Digital (Daniel Videla).">
+  <meta name="keywords" content="Zaira, diploma, egresada, entrega de diplomas, ceremonia, fotografía DABRE, Daniel Videla, desarrollo web, Mendoza">
+  <meta name="author" content="Daniel Videla - DABRE Digital">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:title" content="Diploma — Entrega a Zaira | DABRE Digital">
+  <meta property="og:description" content="Entrega de diplomas y reconocimientos de Zaira por Daniel Videla — Fotografía y desarrollo web.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danielvidela.github.io/zaira-album/albums/diploma.html">
+  <meta property="og:image" content="https://danielvidela.github.io/zaira-album/img/og-zaira.jpg">
+  <meta property="og:image:width" content="945">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://danielvidela.github.io/zaira-album/img/og-zaira.jpg">
+
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+  <link rel="stylesheet" href="../css/carrusel.css">
+</head>
+
+<body class="album-page" data-album="diploma" data-album-title="Diploma — Entrega a Zaira">
+
+  <!-- Preloader tecnológico HUD + Óptica (4 segundos) -->
+  <div id="dabre-preloader" class="dabre-preloader" aria-live="polite">
+    <div class="hud-grid" aria-hidden="true"></div>
+    <div class="hud-vignette" aria-hidden="true"></div>
+    <div class="hud-scanline" aria-hidden="true"></div>
+    <div class="hud-flash" id="hud-flash" aria-hidden="true"></div>
+
+    <div class="hud-corner hud-tl">REC ● RAW 14-BIT</div>
+    <div class="hud-corner hud-tr">f/1.4 • 85MM • ISO 400</div>
+    <div class="hud-corner hud-bl">NODE // MDZ-AR</div>
+    <div class="hud-corner hud-br" id="hud-timecode">00:00:00</div>
+
+    <div class="hud-center">
+      <div class="aperture-ring" aria-hidden="true">
+        <span class="aperture-arc"></span>
+        <span class="aperture-cross-h"></span>
+        <span class="aperture-cross-v"></span>
+        <span class="aperture-core"></span>
+      </div>
+
+      <span class="hud-kicker">DABRE DIGITAL // OPTICS & FULLSTACK</span>
+      <h2 class="hud-brand" data-text="DABRE DIGITAL">DABRE DIGITAL</h2>
+      <p class="hud-sub">por <strong>Daniel Videla</strong> — Fotografía y Desarrollo Web</p>
+
+      <div class="hud-progress-wrap">
+        <div class="hud-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="hud-progress-fill" id="hud-progress-fill"></div>
+        </div>
+        <div class="hud-telemetry">
+          <span id="hud-status">Inicializando matriz óptica...</span>
+          <span id="hud-pct">0%</span>
+        </div>
+      </div>
+
+      <button type="button" class="hud-skip" id="skip-preloader">Saltar secuencia</button>
+    </div>
+  </div>
+
+  <!-- Barra superior de navegación -->
+  <header class="album-topbar">
+    <a href="../index.html" class="brand-home-link">← Inicio</a>
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="nav-drawer"
+      aria-label="Abrir menú de álbumes"
+    >
+      <span class="hamburger-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span>Álbumes</span>
+    </button>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <nav class="nav-drawer" id="nav-drawer" aria-label="Cambiar de álbum" hidden>
+    <span class="nav-drawer-label">Colección Zaira</span>
+    <div class="album-switcher">
+      <a href="./zaira.html">Zaira <span>›</span></a>
+      <a href="./show.html">Show <span>›</span></a>
+      <a href="./alumnos.html">Alumnos <span>›</span></a>
+      <a href="./autoridades.html">Autoridades <span>›</span></a>
+      <a href="./diploma.html" class="is-active" aria-current="page">Diploma <span>›</span></a>
+    </div>
+  </nav>
+
+  <main class="album-layout">
+    <!-- Sección superior: Carrusel GSAP + Info a la derecha -->
+    <section class="hero-album-grid" aria-label="Destacados del álbum">
+      <div class="main">
+        <div class="mainBoxes fs"></div>
+        <div class="mainClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none">
+            <circle cx="30" cy="30" r="30" fill="#000" opacity="0.4" />
+            <path d="M15,16L45,46 M45,16L15,46" stroke="#000" stroke-width="3.5" opacity="0.5" />
+            <path d="M15,15L45,45 M45,15L15,45" stroke="#fff" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <aside class="album-info">
+        <span class="album-kicker">Álbum 05 // Cobertura DABRE</span>
+        <h1 class="album-title">Diploma</h1>
+        <p class="album-lead">
+          El momento del reconocimiento: la <strong>entrega de diplomas de Zaira</strong> y su promoción, con el orgullo, los aplausos y la certeza de una meta cumplida.
+        </p>
+        <p class="album-credit">
+          Dirección fotográfica y desarrollo web: <strong>Daniel Videla</strong>
+        </p>
+      </aside>
+    </section>
+
+    <!-- Galería inferior: B&N en miniatura -> Color al hover/tocar -->
+    <section class="gallery-section" aria-label="Galería de fotos de diplomas">
+      <div class="gallery-header">
+        <h2>Galería completa</h2>
+        <p>Pasá el cursor o tocá una foto para verla a color; abrila para descargar o compartir.</p>
+      </div>
+      <div id="album-gallery" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Visor (Lightbox) tipo carrusel con descarga y compartir por foto -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar visor">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto anterior">❮</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto siguiente">❯</button>
+       <div class="lb-toolbar">
+      <span id="lb-counter" class="lb-counter">1 / 1</span>
+      <a id="lb-download" class="lb-download" href="" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Descargar</span>
+      </a>
+      <button type="button" class="lb-share" id="lb-share">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Compartir foto</span>
+      </button>
+      <a id="share-wa" class="lb-net lb-net--wa" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp" title="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a id="share-fb" class="lb-net lb-net--fb" target="_blank" rel="noopener noreferrer" aria-label="Compartir en Facebook" title="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a id="share-tg" class="lb-net lb-net--tg" target="_blank" rel="noopener noreferrer" aria-label="Compartir por Telegram" title="Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a id="share-x" class="lb-net lb-net--x" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X" title="X">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>X</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Footer profesional -->
+  <footer class="album-footer" aria-label="Contacto y redes de Daniel Videla">
+    <div class="footer-brand">
+      <strong>DABRE DIGITAL</strong>
+      <span>Daniel Videla • Fotografía y Desarrollo Web</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/dabre.danielv?jplx=MWxrZW4ybW53anc2YQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.linkedin.com/in/daniel-videla-fullstackdeveloper" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://wa.me/5492613868260" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://danielvidela.github.io/dabre_digital/" target="_blank" rel="noopener noreferrer" aria-label="Sitio Web DABRE Digital">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>DABRE Digital</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    window.ALBUM_PHOTOS = [
+      "../img/diploma/thumbs/egresada724.jpg",
+      "../img/diploma/thumbs/egresada725.jpg",
+      "../img/diploma/thumbs/egresada726.jpg",
+      "../img/diploma/thumbs/egresada727.jpg",
+      "../img/diploma/thumbs/egresada728.jpg",
+      "../img/diploma/thumbs/egresada729.jpg",
+      "../img/diploma/thumbs/egresada730.jpg",
+      "../img/diploma/thumbs/egresada731.jpg",
+      "../img/diploma/thumbs/egresada732.jpg",
+      "../img/diploma/thumbs/egresada733.jpg",
+      "../img/diploma/thumbs/egresada734.jpg",
+      "../img/diploma/thumbs/egresada735.jpg",
+      "../img/diploma/thumbs/egresada736.jpg",
+      "../img/diploma/thumbs/egresada737.jpg",
+      "../img/diploma/thumbs/egresada738.jpg",
+      "../img/diploma/thumbs/egresada739.jpg",
+      "../img/diploma/thumbs/egresada740.jpg",
+      "../img/diploma/thumbs/egresada741.jpg",
+      "../img/diploma/thumbs/egresada742.jpg",
+      "../img/diploma/thumbs/egresada743.jpg",
+      "../img/diploma/thumbs/egresada744.jpg",
+      "../img/diploma/thumbs/egresada745.jpg",
+      "../img/diploma/thumbs/egresada746.jpg",
+      "../img/diploma/thumbs/egresada747.jpg",
+      "../img/diploma/thumbs/egresada748.jpg",
+      "../img/diploma/thumbs/egresada749.jpg",
+      "../img/diploma/thumbs/egresada750.jpg",
+      "../img/diploma/thumbs/egresada751.jpg",
+      "../img/diploma/thumbs/egresada752.jpg",
+      "../img/diploma/thumbs/egresada753.jpg",
+      "../img/diploma/thumbs/egresada754.jpg",
+      "../img/diploma/thumbs/egresada755.jpg",
+      "../img/diploma/thumbs/egresada759.jpg",
+      "../img/diploma/thumbs/egresada760.jpg",
+      "../img/diploma/thumbs/egresada761.jpg",
+      "../img/diploma/thumbs/egresada762.jpg",
+      "../img/diploma/thumbs/egresada763.jpg",
+      "../img/diploma/thumbs/egresada764.jpg",
+      "../img/diploma/thumbs/egresada765.jpg",
+      "../img/diploma/thumbs/egresada766.jpg",
+      "../img/diploma/thumbs/egresada767.jpg",
+      "../img/diploma/thumbs/egresada768.jpg",
+      "../img/diploma/thumbs/egresada769.jpg",
+      "../img/diploma/thumbs/egresada770.jpg",
+      "../img/diploma/thumbs/egresada771.jpg",
+      "../img/diploma/thumbs/egresada772.jpg",
+      "../img/diploma/thumbs/egresada773.jpg",
+      "../img/diploma/thumbs/egresada774.jpg",
+      "../img/diploma/thumbs/egresada775.jpg",
+      "../img/diploma/thumbs/egresada776.jpg",
+      "../img/diploma/thumbs/egresada777.jpg",
+      "../img/diploma/thumbs/egresada778.jpg",
+      "../img/diploma/thumbs/egresada779.jpg",
+      "../img/diploma/thumbs/egresada780.jpg",
+      "../img/diploma/thumbs/egresada781.jpg",
+      "../img/diploma/thumbs/egresada782.jpg",
+      "../img/diploma/thumbs/egresada783.jpg",
+      "../img/diploma/thumbs/egresada784.jpg",
+      "../img/diploma/thumbs/egresada785.jpg",
+      "../img/diploma/thumbs/egresada786.jpg",
+      "../img/diploma/thumbs/egresada787.jpg",
+      "../img/diploma/thumbs/egresada788.jpg",
+      "../img/diploma/thumbs/egresada789.jpg",
+      "../img/diploma/thumbs/egresada790.jpg",
+      "../img/diploma/thumbs/egresada793.jpg",
+      "../img/diploma/thumbs/egresada794.jpg",
+      "../img/diploma/thumbs/egresada795.jpg",
+      "../img/diploma/thumbs/egresada796.jpg",
+      "../img/diploma/thumbs/egresada797.jpg",
+      "../img/diploma/thumbs/egresada798.jpg",
+      "../img/diploma/thumbs/egresada800.jpg",
+      "../img/diploma/thumbs/egresada802.jpg",
+      "../img/diploma/thumbs/egresada803.jpg",
+      "../img/diploma/thumbs/egresada804.jpg",
+      "../img/diploma/thumbs/egresada805.jpg",
+      "../img/diploma/thumbs/egresada806.jpg",
+      "../img/diploma/thumbs/egresada807.jpg",
+      "../img/diploma/thumbs/egresada808.jpg",
+      "../img/diploma/thumbs/egresada809.jpg",
+      "../img/diploma/thumbs/egresada810.jpg",
+      "../img/diploma/thumbs/egresada811.jpg",
+      "../img/diploma/thumbs/egresada812.jpg",
+      "../img/diploma/thumbs/egresada813.jpg",
+      "../img/diploma/thumbs/egresada814.jpg",
+      "../img/diploma/thumbs/egresada815.jpg",
+      "../img/diploma/thumbs/egresada816.jpg",
+      "../img/diploma/thumbs/egresada817.jpg",
+      "../img/diploma/thumbs/egresada818.jpg",
+      "../img/diploma/thumbs/egresada911.jpg",
+      "../img/diploma/thumbs/egresada912.jpg",
+      "../img/diploma/thumbs/egresada913.jpg",
+      "../img/diploma/thumbs/egresada915.jpg",
+      "../img/diploma/thumbs/egresada916.jpg",
+      "../img/diploma/thumbs/egresada917.jpg"
+    ];
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zepto/1.2.0/zepto.min.js"></script>
+  <script src="../js/carrusel.js"></script>
+</body>
+</html>

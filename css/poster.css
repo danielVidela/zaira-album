@@ -1,12 +1,12 @@
 :root {
   --bg-void: #050507;
-  --text-main: #ffffff;
-  --text-muted: rgba(226, 232, 240, 0.82);
-  --red-primary: #ff1e42;
-  --red-bright: #ff4d6d;
-  --red-deep: #9f1239;
-  --silver-accent: #e2e8f0;
-  --border-ruby: rgba(255, 77, 109, 0.34);
+  --text-main: #f8fafc;
+  --text-muted: rgba(203, 213, 225, 0.84);
+  --red-primary: #8f0d1f;
+  --red-bright: #b8152c;
+  --red-deep: #4a0510;
+  --silver-accent: #cbd5e1;
+  --border-ruby: rgba(184, 21, 44, 0.45);
 }
 
 * {
@@ -40,8 +40,8 @@ body {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at center, rgba(255, 30, 66, 0.1) 0%, rgba(5, 5, 7, 0.56) 78%),
-    linear-gradient(180deg, rgba(15, 15, 20, 0.2) 0%, rgba(5, 5, 7, 0.45) 100%);
+    radial-gradient(circle at center, rgba(143, 13, 31, 0.16) 0%, rgba(5, 5, 7, 0.68) 78%),
+    linear-gradient(180deg, rgba(12, 6, 8, 0.34) 0%, rgba(5, 5, 7, 0.62) 100%);
   pointer-events: none;
 }
 
@@ -59,10 +59,10 @@ body {
   width: min(92vw, 600px);
   padding: 2.3rem 1.75rem;
   border-radius: 24px;
-  background: rgba(12, 12, 16, 0.64);
+  background: rgba(10, 8, 10, 0.72);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-ruby);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 30, 66, 0.18);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), 0 0 42px rgba(110, 9, 24, 0.24);
   text-align: center;
 }
 
@@ -82,11 +82,11 @@ body {
   font-weight: 900;
   letter-spacing: 0.14em;
   line-height: 0.98;
-  background: linear-gradient(90deg, #ffffff 0%, #e2e8f0 32%, var(--red-bright) 72%, var(--red-primary) 100%);
+  background: linear-gradient(180deg, #f8fafc 0%, #d4a3a9 32%, var(--red-bright) 68%, var(--red-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 26px rgba(255, 30, 66, 0.45));
+  filter: drop-shadow(0 5px 18px rgba(45, 3, 9, 0.82));
 }
 
 .poster-subtitle {
@@ -96,6 +96,7 @@ body {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-main);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .poster-credit {
@@ -111,7 +112,8 @@ body {
   gap: 0.65rem;
 }
 
-.album-btn {
+.album-btn,
+.album-btn.is-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -124,23 +126,25 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(226, 232, 240, 0.28);
-  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(203, 213, 225, 0.26);
+  box-shadow: none;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.album-btn:hover {
+.album-btn:hover,
+.album-btn:focus-visible {
   transform: translateY(-2px);
-  background: linear-gradient(90deg, var(--red-primary), var(--red-deep));
-  border-color: var(--silver-accent);
-  box-shadow: 0 8px 24px rgba(255, 30, 66, 0.42);
+  background: rgba(143, 13, 31, 0.28);
+  border-color: rgba(248, 250, 252, 0.55);
+  box-shadow: 0 6px 18px rgba(74, 5, 16, 0.45);
 }
 
-.album-btn.is-primary {
-  background: linear-gradient(90deg, var(--red-primary), var(--red-bright));
-  border-color: #ffffff;
-  color: #fff;
-  box-shadow: 0 8px 26px rgba(255, 30, 66, 0.48);
+.album-btn:active {
+  transform: translateY(0) scale(0.97);
+  background: linear-gradient(135deg, var(--red-bright) 0%, var(--red-primary) 52%, var(--red-deep) 100%);
+  border-color: rgba(248, 250, 252, 0.78);
+  box-shadow: 0 8px 26px rgba(64, 4, 13, 0.72);
 }
 
 .poster-footer {
@@ -150,7 +154,7 @@ body {
   bottom: 0;
   z-index: 3;
   padding: 0.9rem 1rem 1.15rem;
-  background: linear-gradient(to top, rgba(5, 5, 7, 0.9), transparent);
+  background: linear-gradient(to top, rgba(5, 5, 7, 0.92), transparent);
 }
 
 .footer-links {
@@ -172,5 +176,5 @@ body {
 }
 
 .footer-links a:hover {
-  color: var(--red-bright);
+  color: #e06c7a;
 }

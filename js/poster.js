@@ -72,6 +72,17 @@ const urlParams = new URLSearchParams(window.location.search);
 let disableAnimate = urlParams.get('disableAnimate');
 const posterCollection = [];
 
+const POSTER_MIN_MS = 4000;
+const POSTER_MAX_WAIT_MS = 12000;
+const posterStartTime = Date.now();
+window.DABRE_POSTER_READY = false;
+
+function emitPosterReady() {
+  if (window.DABRE_POSTER_READY) return;
+  window.DABRE_POSTER_READY = true;
+  window.dispatchEvent(new CustomEvent('dabre:poster-ready'));
+}
+
 const scene = new THREE.Scene();
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const posterShape = new THREE.Shape();
@@ -174,6 +185,25 @@ function loopPosters() {
   }
 }
 
+function loadTextureAsync(textureLoader, url) {
+  return new Promise((resolve) => {
+    const tex = textureLoader.load(
+      url,
+      () => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(0.037, 0.025);
+        resolve(tex);
+      },
+      undefined,
+      () => resolve(tex)
+    );
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(0.037, 0.025);
+  });
+}
+
 function init() {
   const totalSlots = posterSize.cols * posterSize.rows;
   const assetList = [];
@@ -191,6 +221,7 @@ function renderPosters(assetList) {
   const textureLoader = new THREE.TextureLoader();
   let rowGroup;
   const textureCache = {};
+  const pendingPromises = [];
 
   assetList.forEach((url, i) => {
     if (i % posterSize.cols === 0) {
@@ -206,11 +237,11 @@ function renderPosters(assetList) {
     }
 
     if (!textureCache[url]) {
-      const tex = textureLoader.load(url);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(0.037, 0.025);
-      textureCache[url] = tex;
+      textureCache[url] = textureLoader.load(url);
+      textureCache[url].colorSpace = THREE.SRGBColorSpace;
+      textureCache[url].wrapS = textureCache[url].wrapT = THREE.RepeatWrapping;
+      textureCache[url].repeat.set(0.037, 0.025);
+      pendingPromises.push(loadTextureAsync(textureLoader, url));
     }
 
     const material = new THREE.MeshStandardMaterial({
@@ -221,6 +252,17 @@ function renderPosters(assetList) {
     const poster = new THREE.Mesh(posterGeometry, material);
     poster.position.x = x;
     rowGroup.add(poster);
+  });
+
+  const maxWaitTimer = window.setTimeout(() => {
+    emitPosterReady();
+  }, POSTER_MAX_WAIT_MS);
+
+  Promise.all(pendingPromises).then(() => {
+    window.clearTimeout(maxWaitTimer);
+    const elapsed = Date.now() - posterStartTime;
+    const remaining = Math.max(0, POSTER_MIN_MS - elapsed);
+    window.setTimeout(emitPosterReady, remaining);
   });
 }
 

@@ -50,7 +50,7 @@
     navBackdrop.addEventListener('click', () => setMenuState(false));
   }
 
-  // --- Preloader HUD de 4 segundos con destello de obturador ---
+  // --- Preloader HUD: mínimo 4s + espera de miniaturas iniciales (con tope) ---
   const preloader = document.getElementById('dabre-preloader');
   const skipBtn = document.getElementById('skip-preloader');
   const progressBar = document.querySelector('.hud-progress-bar');
@@ -58,6 +58,9 @@
   const pctEl = document.getElementById('hud-pct');
   const statusEl = document.getElementById('hud-status');
   const timecodeEl = document.getElementById('hud-timecode');
+
+  const MIN_DURATION_MS = 4000;
+  const MAX_WAIT_MS = 12000;
 
   const stages = [
     'Calibrando sensor y matriz RAW...',
@@ -68,11 +71,31 @@
 
   let preloaderClosed = false;
   let preloaderInterval = null;
+  let imagesReady = false;
+  let maxWaitTimer = null;
+
+  function preloadUrl(url) {
+    return new Promise((resolve) => {
+      if (!url) return resolve();
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = resolve;
+      img.onerror = resolve;
+      img.src = url;
+    });
+  }
 
   function closePreloader() {
     if (!preloader || preloaderClosed) return;
     preloaderClosed = true;
     if (preloaderInterval) window.clearInterval(preloaderInterval);
+    if (maxWaitTimer) window.clearTimeout(maxWaitTimer);
+
+    if (progressFill) progressFill.style.width = '100%';
+    if (progressBar) progressBar.setAttribute('aria-valuenow', '100');
+    if (pctEl) pctEl.textContent = '100%';
+    if (statusEl) statusEl.textContent = stages[stages.length - 1];
+
     preloader.classList.add('is-flashing');
     window.setTimeout(() => {
       preloader.classList.add('is-done');
@@ -82,44 +105,11 @@
     }, 180);
   }
 
-  if (preloader) {
-    const startTime = Date.now();
-    const duration = 4000;
-    preloaderInterval = window.setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-
-      if (progressFill) progressFill.style.width = `${pct}%`;
-      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
-      if (pctEl) pctEl.textContent = `${pct}%`;
-
-      if (statusEl) {
-        const stageIdx = Math.min(stages.length - 1, Math.floor((pct / 100) * stages.length));
-        statusEl.textContent = stages[stageIdx];
-      }
-
-      if (timecodeEl) {
-        const cs = Math.floor((elapsed % 1000) / 10);
-        const sec = Math.floor(elapsed / 1000);
-        timecodeEl.textContent = `00:0${sec}:${String(cs).padStart(2, '0')}`;
-      }
-
-      if (elapsed >= duration) {
-        closePreloader();
-      }
-    }, 50);
-  }
-
-  if (skipBtn) {
-    skipBtn.addEventListener('click', closePreloader);
-  }
-
   // --- Carrusel GSAP con mezcla aleatoria, thumbs y zoom cerrable ---
   let currentImg = undefined;
   const currentImgProps = { x: 0, y: 0 };
   let isZooming = false;
   let column = -1;
-  const mouse = { x: 0, y: 0 };
   let delayedPlay;
 
   function getBoxScale() {
@@ -164,6 +154,70 @@
         )
         .progress((i % 4) / 4);
     }
+  }
+
+  if (preloader) {
+    const startTime = Date.now();
+
+    // Precarga las miniaturas del carrusel (12) + primeras 12 de la galería
+    const thumbUrlsToWait = Array.from(
+      new Set([
+        ...carouselPool.slice(0, 12).map((x) => x.thumb),
+        ...items.slice(0, 12).map((x) => x.thumb)
+      ])
+    );
+
+    if (!thumbUrlsToWait.length) {
+      imagesReady = true;
+    } else {
+      Promise.all(thumbUrlsToWait.map(preloadUrl)).then(() => {
+        imagesReady = true;
+      });
+    }
+
+    maxWaitTimer = window.setTimeout(() => {
+      imagesReady = true;
+      if (Date.now() - startTime >= MIN_DURATION_MS) {
+        closePreloader();
+      }
+    }, MAX_WAIT_MS);
+
+    preloaderInterval = window.setInterval(() => {
+      if (preloaderClosed) return;
+      const elapsed = Date.now() - startTime;
+      const timePct = Math.min(100, (elapsed / MIN_DURATION_MS) * 100);
+      // Si ya pasaron los 4s pero faltan fotos, no clava la barra en 100% hasta cerrar
+      const pct = imagesReady ? Math.min(100, Math.round(timePct)) : Math.min(92, Math.round(timePct * 0.92));
+
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      if (statusEl) {
+        if (elapsed >= MIN_DURATION_MS && !imagesReady) {
+          statusEl.textContent = 'Finalizando carga de miniaturas...';
+        } else {
+          const stageIdx = Math.min(stages.length - 1, Math.floor((pct / 100) * stages.length));
+          statusEl.textContent = stages[stageIdx];
+        }
+      }
+
+      if (timecodeEl) {
+        const cs = Math.floor((elapsed % 1000) / 10);
+        const sec = Math.floor(elapsed / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        timecodeEl.textContent = `00:${mm}:${ss}:${String(cs).padStart(2, '0')}`;
+      }
+
+      if (elapsed >= MIN_DURATION_MS && imagesReady) {
+        closePreloader();
+      }
+    }, 50);
+  }
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', closePreloader);
   }
 
   function pauseBoxes(boxEl) {
